@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Send SMS</title>
+</head>
+<body>
+
+<script>
+  // Get message from URL ?msg=
+  const params = new URLSearchParams(window.location.search);
+  const message = params.get("msg") || "";
+
+  // Always send to 1323
+  const phone = "1323";
+
+  // Redirect to SMS app
+  window.location.href = `sms:${phone}?body=${message}`;
+</script>
+
+</body>
+</html>
